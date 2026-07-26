@@ -8,6 +8,30 @@ import {
 } from "./core.mjs";
 
 const STORAGE_KEY = "tabSets";
+const UI_LANGUAGE = chrome.i18n.getUILanguage() || "en";
+
+function t(key, substitutions) {
+  const normalizedSubstitutions = Array.isArray(substitutions)
+    ? substitutions.map(String)
+    : substitutions == null
+      ? undefined
+      : String(substitutions);
+  return chrome.i18n.getMessage(key, normalizedSubstitutions) || key;
+}
+
+function localizeStaticUi() {
+  document.documentElement.lang = UI_LANGUAGE;
+
+  for (const element of document.querySelectorAll("[data-i18n]")) {
+    element.textContent = t(element.dataset.i18n);
+  }
+  for (const element of document.querySelectorAll("[data-i18n-placeholder]")) {
+    element.placeholder = t(element.dataset.i18nPlaceholder);
+  }
+  for (const element of document.querySelectorAll("[data-i18n-aria-label]")) {
+    element.setAttribute("aria-label", t(element.dataset.i18nAriaLabel));
+  }
+}
 
 const elements = {
   count: document.querySelector("#tab-count"),
@@ -65,7 +89,7 @@ function setBusy(busy) {
 async function loadSets() {
   const result = await chrome.storage.local.get(STORAGE_KEY);
   tabSets = Array.isArray(result[STORAGE_KEY]) ? result[STORAGE_KEY] : [];
-  tabSets.sort((a, b) => a.name.localeCompare(b.name, "ja"));
+  tabSets.sort((a, b) => a.name.localeCompare(b.name, UI_LANGUAGE));
   selectedId = tabSets.some((tabSet) => tabSet.id === selectedId)
     ? selectedId
     : tabSets[0]?.id ?? null;
@@ -83,7 +107,7 @@ function render() {
   elements.count.textContent = String(tabSets.length);
 
   if (tabSets.length === 0) {
-    const option = new Option("まだ保存されていません", "");
+    const option = new Option(t("noSavedSets"), "");
     elements.select.add(option);
   } else {
     for (const tabSet of tabSets) {
@@ -106,19 +130,21 @@ function render() {
   elements.delete.disabled = !current;
 
   if (!current) {
-    elements.summary.textContent = "現在のウィンドウを保存して始めます。";
+    elements.summary.textContent = t("startBySaving");
     return;
   }
 
   const pinnedCount = current.tabs.filter((tab) => tab.pinned).length;
-  elements.summary.textContent =
-    `${current.tabs.length}タブ・ピン留め${pinnedCount}件・` +
-    `${formatDate(current.updatedAt)}更新`;
+  elements.summary.textContent = t("setSummary", [
+    current.tabs.length,
+    pinnedCount,
+    formatDate(current.updatedAt)
+  ]);
 }
 
 function formatDate(isoString) {
   const date = new Date(isoString);
-  return new Intl.DateTimeFormat("ja-JP", {
+  return new Intl.DateTimeFormat(UI_LANGUAGE, {
     month: "numeric",
     day: "numeric",
     hour: "2-digit",
@@ -129,13 +155,13 @@ function formatDate(isoString) {
 async function saveCurrentWindow() {
   const name = cleanName(elements.saveName.value);
   if (!name) {
-    setStatus("タブセット名を入力してください。", "error");
+    setStatus(t("tabSetNameRequired"), "error");
     elements.saveName.focus();
     return;
   }
 
   setBusy(true);
-  setStatus("現在のウィンドウを読み取っています…");
+  setStatus(t("readingCurrentWindow"));
 
   try {
     const tabs = await chrome.tabs.query({ currentWindow: true });
@@ -150,7 +176,7 @@ async function saveCurrentWindow() {
       }));
 
     if (savableTabs.length === 0) {
-      throw new Error("保存できるタブがありません。");
+      throw new Error(t("noSavableTabs"));
     }
 
     const now = new Date().toISOString();
@@ -177,12 +203,12 @@ async function saveCurrentWindow() {
     elements.saveName.value = "";
     setStatus(
       existing
-        ? `「${name}」を上書きしました。`
-        : `「${name}」を保存しました。`,
+        ? t("setOverwritten", name)
+        : t("setSaved", name),
       "success"
     );
   } catch (error) {
-    setStatus(error.message || "保存に失敗しました。", "error");
+    setStatus(error.message || t("saveFailed"), "error");
   } finally {
     setBusy(false);
   }
@@ -195,7 +221,7 @@ async function restoreSelectedSet() {
   }
 
   setBusy(true);
-  setStatus(`「${tabSet.name}」を復元しています…`);
+  setStatus(t("restoringSet", tabSet.name));
 
   try {
     const currentTabs = (await chrome.tabs.query({ currentWindow: true }))
@@ -270,18 +296,17 @@ async function restoreSelectedSet() {
 
     if (failures.length > 0) {
       setStatus(
-        `${targetIds.length}タブを復元しました。` +
-          `${failures.length}件はブラウザ内部ページなどのため開けませんでした。`,
+        t("restorePartial", [targetIds.length, failures.length]),
         "error"
       );
     } else {
       setStatus(
-        `「${tabSet.name}」を復元しました。余分なタブは後ろに残しています。`,
+        t("restoreSuccess", tabSet.name),
         "success"
       );
     }
   } catch (error) {
-    setStatus(error.message || "復元に失敗しました。", "error");
+    setStatus(error.message || t("restoreFailed"), "error");
   } finally {
     setBusy(false);
   }
@@ -299,7 +324,7 @@ function openNameDialog(title, initialValue, action) {
 async function confirmDialog() {
   const name = cleanName(elements.dialogName.value);
   if (!name) {
-    elements.dialogError.textContent = "名前を入力してください。";
+    elements.dialogError.textContent = t("nameRequired");
     return;
   }
 
@@ -307,7 +332,7 @@ async function confirmDialog() {
     (tabSet) => sameName(tabSet.name, name) && tabSet.id !== selectedId
   );
   if (conflict) {
-    elements.dialogError.textContent = "同じ名前のタブセットがあります。";
+    elements.dialogError.textContent = t("duplicateName");
     return;
   }
 
@@ -322,11 +347,11 @@ async function renameSelected() {
     return;
   }
 
-  openNameDialog("タブセット名を変更", tabSet.name, async (name) => {
+  openNameDialog(t("renameTitle"), tabSet.name, async (name) => {
     tabSet.name = name;
     tabSet.updatedAt = new Date().toISOString();
     await persistSets();
-    setStatus(`「${name}」に変更しました。`, "success");
+    setStatus(t("renamed", name), "success");
   });
 }
 
@@ -337,8 +362,8 @@ async function duplicateSelected() {
   }
 
   openNameDialog(
-    "タブセットを複製",
-    uniqueCopyName(tabSets, tabSet.name),
+    t("duplicateTitle"),
+    uniqueCopyName(tabSets, tabSet.name, t("copyLabel")),
     async (name) => {
       const now = new Date().toISOString();
       const duplicate = {
@@ -351,7 +376,7 @@ async function duplicateSelected() {
       tabSets.push(duplicate);
       selectedId = duplicate.id;
       await persistSets();
-      setStatus(`「${name}」を作成しました。`, "success");
+      setStatus(t("setCreated", name), "success");
     }
   );
 }
@@ -362,7 +387,7 @@ async function deleteSelected() {
     return;
   }
 
-  const confirmed = window.confirm(`「${tabSet.name}」を削除しますか？`);
+  const confirmed = window.confirm(t("deleteConfirm", tabSet.name));
   if (!confirmed) {
     return;
   }
@@ -370,7 +395,7 @@ async function deleteSelected() {
   tabSets = tabSets.filter((item) => item.id !== tabSet.id);
   selectedId = tabSets[0]?.id ?? null;
   await persistSets();
-  setStatus(`「${tabSet.name}」を削除しました。`, "success");
+  setStatus(t("setDeleted", tabSet.name), "success");
 }
 
 function selectedTabIndexes() {
@@ -383,7 +408,7 @@ function updateRemoveTabsButton() {
   const count = selectedTabIndexes().length;
   elements.removeTabs.disabled = count === 0;
   elements.removeTabs.textContent =
-    count === 0 ? "選択したタブを削除" : `${count}件のタブを削除`;
+    count === 0 ? t("removeSelectedTabs") : t("removeTabsCount", count);
   elements.tabDialogError.textContent = "";
 }
 
@@ -402,7 +427,7 @@ function openTabManager() {
     return;
   }
 
-  elements.tabDialogTitle.textContent = `「${tabSet.name}」のタブを整理`;
+  elements.tabDialogTitle.textContent = t("manageSetTabsTitle", tabSet.name);
   elements.tabDialogError.textContent = "";
   elements.tabList.replaceChildren();
 
@@ -458,8 +483,7 @@ async function removeSelectedTabs() {
     return;
   }
   if (indexes.length >= tabSet.tabs.length) {
-    elements.tabDialogError.textContent =
-      "全タブは削除できません。セット自体を削除してください。";
+    elements.tabDialogError.textContent = t("cannotRemoveAllTabs");
     return;
   }
 
@@ -469,7 +493,7 @@ async function removeSelectedTabs() {
   await persistSets();
   elements.tabDialog.close();
   setStatus(
-    `「${tabSet.name}」から${removedCount}件のタブを削除しました。`,
+    t("tabsRemoved", [removedCount, tabSet.name]),
     "success"
   );
 }
@@ -507,6 +531,7 @@ elements.clearTabSelection.addEventListener("click", () => {
 });
 elements.removeTabs.addEventListener("click", removeSelectedTabs);
 
+localizeStaticUi();
 loadSets().catch((error) => {
-  setStatus(error.message || "保存データを読み込めませんでした。", "error");
+  setStatus(error.message || t("loadFailed"), "error");
 });

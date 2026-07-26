@@ -14,7 +14,11 @@ const sets = [
   { id: "2", name: "いつもの仕事 のコピー" }
 ];
 assert.equal(findSetByName(sets, "いつもの仕事")?.id, "1");
-assert.equal(uniqueCopyName(sets, "いつもの仕事"), "いつもの仕事 のコピー 2");
+assert.equal(
+  uniqueCopyName(sets, "いつもの仕事", "のコピー"),
+  "いつもの仕事 のコピー 2"
+);
+assert.equal(uniqueCopyName([], "Daily work"), "Daily work copy");
 
 const saved = [
   { url: "https://example.com/a", pinned: true },

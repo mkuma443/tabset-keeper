@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,43 +11,44 @@
       <header class="app-header">
         <div>
           <p class="eyebrow">TAB SET KEEPER</p>
-          <h1>タブセット</h1>
+          <h1 data-i18n="tabSetsHeading">Tab sets</h1>
         </div>
         <span id="tab-count" class="count-badge">0</span>
       </header>
 
       <section class="panel">
-        <label for="set-select">保存済みセット</label>
+        <label for="set-select" data-i18n="savedSetsLabel">Saved sets</label>
         <select id="set-select"></select>
         <p id="set-summary" class="summary"></p>
 
-        <button id="open-button" class="primary" type="button">
-          現在のウィンドウで開く
+        <button id="open-button" class="primary" type="button" data-i18n="openInCurrentWindow">
+          Open in current window
         </button>
 
-        <div class="action-grid" aria-label="タブセットの操作">
-          <button id="manage-tabs-button" type="button">タブ整理</button>
-          <button id="rename-button" type="button">名前変更</button>
-          <button id="duplicate-button" type="button">複製</button>
-          <button id="delete-button" class="danger-text" type="button">セット削除</button>
+        <div class="action-grid" aria-label="Tab set actions" data-i18n-aria-label="tabSetActionsLabel">
+          <button id="manage-tabs-button" type="button" data-i18n="manageTabs">Manage tabs</button>
+          <button id="rename-button" type="button" data-i18n="rename">Rename</button>
+          <button id="duplicate-button" type="button" data-i18n="duplicate">Duplicate</button>
+          <button id="delete-button" class="danger-text" type="button" data-i18n="deleteSet">Delete set</button>
         </div>
       </section>
 
       <section class="panel">
-        <label for="save-name">現在のウィンドウを保存</label>
+        <label for="save-name" data-i18n="saveCurrentWindow">Save current window</label>
         <div class="save-row">
           <input
             id="save-name"
             list="set-name-list"
             maxlength="80"
             autocomplete="off"
-            placeholder="例：いつもの仕事"
+            placeholder="e.g. Daily work"
+            data-i18n-placeholder="saveNamePlaceholder"
           >
           <datalist id="set-name-list"></datalist>
-          <button id="save-button" class="secondary" type="button">保存</button>
+          <button id="save-button" class="secondary" type="button" data-i18n="save">Save</button>
         </div>
-        <p class="hint">
-          既存名を指定すると上書きします。並び順とピン状態を保存します。
+        <p class="hint" data-i18n="saveHint">
+          Using an existing name overwrites that set. Tab order and pinned state are saved.
         </p>
       </section>
 
@@ -56,13 +57,13 @@
 
     <dialog id="name-dialog">
       <form method="dialog">
-        <h2 id="dialog-title">名前を変更</h2>
+        <h2 id="dialog-title" data-i18n="renameDialogTitle">Rename</h2>
         <input id="dialog-name" maxlength="80" autocomplete="off">
         <p id="dialog-error" class="dialog-error"></p>
         <div class="dialog-actions">
-          <button value="cancel" type="submit">キャンセル</button>
-          <button id="dialog-confirm" class="primary compact" value="default" type="button">
-            決定
+          <button value="cancel" type="submit" data-i18n="cancel">Cancel</button>
+          <button id="dialog-confirm" class="primary compact" value="default" type="button" data-i18n="confirm">
+            Confirm
           </button>
         </div>
       </form>
@@ -70,24 +71,25 @@
 
     <dialog id="tab-dialog" class="tab-dialog">
       <form method="dialog">
-        <h2 id="tab-dialog-title">保存済みタブを整理</h2>
-        <p class="dialog-description">セットから削除するタブを選択してください。</p>
+        <h2 id="tab-dialog-title" data-i18n="manageSavedTabsTitle">Manage saved tabs</h2>
+        <p class="dialog-description" data-i18n="manageTabsDescription">Select tabs to remove from this set.</p>
         <div class="tab-tools">
-          <button id="select-all-tabs" type="button">すべて選択</button>
-          <button id="clear-tab-selection" type="button">選択解除</button>
+          <button id="select-all-tabs" type="button" data-i18n="selectAll">Select all</button>
+          <button id="clear-tab-selection" type="button" data-i18n="clearSelection">Clear selection</button>
         </div>
         <div id="saved-tab-list" class="saved-tab-list"></div>
         <p id="tab-dialog-error" class="dialog-error"></p>
         <div class="dialog-actions">
-          <button value="cancel" type="submit">キャンセル</button>
+          <button value="cancel" type="submit" data-i18n="cancel">Cancel</button>
           <button
             id="remove-tabs-button"
             class="danger-button"
             value="default"
             type="button"
             disabled
+            data-i18n="removeSelectedTabs"
           >
-            選択したタブを削除
+            Remove selected tabs
           </button>
         </div>
       </form>
