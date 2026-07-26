@@ -10,7 +10,7 @@ const popupHtml = await readFile("./popup.html", "utf8");
 const popupJs = await readFile("./popup.js", "utf8");
 
 assert.equal(manifest.default_locale, "en");
-assert.equal(manifest.version, "0.3.1");
+assert.equal(manifest.version, "0.3.2");
 assert.match(manifest.name, /^__MSG_[A-Za-z0-9_]+__$/);
 assert.match(manifest.description, /^__MSG_[A-Za-z0-9_]+__$/);
 assert.match(manifest.action.default_title, /^__MSG_[A-Za-z0-9_]+__$/);

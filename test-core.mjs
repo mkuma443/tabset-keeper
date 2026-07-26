@@ -4,7 +4,8 @@ import {
   findSetByName,
   makeRestorePlan,
   removeTabsAtIndexes,
-  uniqueCopyName
+  uniqueCopyName,
+  uniqueNumberedName
 } from "./core.mjs";
 
 assert.equal(cleanName("  いつもの   仕事  "), "いつもの 仕事");
@@ -19,6 +20,20 @@ assert.equal(
   "いつもの仕事 のコピー 2"
 );
 assert.equal(uniqueCopyName([], "Daily work"), "Daily work copy");
+assert.equal(
+  uniqueNumberedName(
+    [{ name: "タブセット1" }, { name: "タブセット3" }],
+    (number) => `タブセット${number}`
+  ),
+  "タブセット2"
+);
+assert.equal(
+  uniqueNumberedName(
+    [{ name: "Tab Set 1" }, { name: "tab set 2" }],
+    (number) => `Tab Set ${number}`
+  ),
+  "Tab Set 3"
+);
 
 const saved = [
   { url: "https://example.com/a", pinned: true },

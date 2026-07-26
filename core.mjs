@@ -25,6 +25,14 @@ export function uniqueCopyName(tabSets, sourceName, copyLabel = "copy") {
   return `${base} ${number}`;
 }
 
+export function uniqueNumberedName(tabSets, nameForNumber) {
+  let number = 1;
+  while (findSetByName(tabSets, nameForNumber(number))) {
+    number += 1;
+  }
+  return nameForNumber(number);
+}
+
 export function makeRestorePlan(savedTabs, currentTabs) {
   const availableByUrl = new Map();
 

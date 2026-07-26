@@ -27,6 +27,7 @@
 
         <div class="action-grid" aria-label="Tab set actions" data-i18n-aria-label="tabSetActionsLabel">
           <button id="manage-tabs-button" type="button" data-i18n="manageTabs">Manage tabs</button>
+          <button id="overwrite-button" type="button" data-i18n="overwrite">Overwrite</button>
           <button id="rename-button" type="button" data-i18n="rename">Rename</button>
           <button id="duplicate-button" type="button" data-i18n="duplicate">Duplicate</button>
           <button id="delete-button" class="danger-text" type="button" data-i18n="deleteSet">Delete set</button>
@@ -38,17 +39,15 @@
         <div class="save-row">
           <input
             id="save-name"
-            list="set-name-list"
             maxlength="80"
             autocomplete="off"
             placeholder="e.g. Daily work"
             data-i18n-placeholder="saveNamePlaceholder"
           >
-          <datalist id="set-name-list"></datalist>
           <button id="save-button" class="secondary" type="button" data-i18n="save">Save</button>
         </div>
         <p class="hint" data-i18n="saveHint">
-          Using an existing name overwrites that set. Tab order and pinned state are saved.
+          Creates a new set with the current tab order and pinned state.
         </p>
       </section>
 

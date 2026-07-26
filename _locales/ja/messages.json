@@ -23,6 +23,9 @@
   "manageTabs": {
     "message": "タブ整理"
   },
+  "overwrite": {
+    "message": "上書き"
+  },
   "rename": {
     "message": "名前変更"
   },
@@ -38,11 +41,19 @@
   "saveNamePlaceholder": {
     "message": "例：いつもの仕事"
   },
+  "defaultSetName": {
+    "message": "タブセット$NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
   "save": {
     "message": "保存"
   },
   "saveHint": {
-    "message": "既存名を指定すると上書きします。並び順とピン状態を保存します。"
+    "message": "現在の並び順とピン状態を新しいセットとして保存します。"
   },
   "renameDialogTitle": {
     "message": "名前を変更"
@@ -99,6 +110,22 @@
   },
   "setOverwritten": {
     "message": "「$NAME$」を上書きしました。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "overwriteConfirm": {
+    "message": "現在のウィンドウで「$NAME$」を上書きしますか？",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "useOverwriteForExistingName": {
+    "message": "「$NAME$」は既にあります。上で選択して「上書き」を使用してください。",
     "placeholders": {
       "name": {
         "content": "$1"

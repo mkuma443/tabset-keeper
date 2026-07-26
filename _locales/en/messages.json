@@ -23,6 +23,9 @@
   "manageTabs": {
     "message": "Manage tabs"
   },
+  "overwrite": {
+    "message": "Overwrite"
+  },
   "rename": {
     "message": "Rename"
   },
@@ -38,11 +41,19 @@
   "saveNamePlaceholder": {
     "message": "e.g. Daily work"
   },
+  "defaultSetName": {
+    "message": "Tab Set $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
   "save": {
     "message": "Save"
   },
   "saveHint": {
-    "message": "Using an existing name overwrites that set. Tab order and pinned state are saved."
+    "message": "Creates a new set with the current tab order and pinned state."
   },
   "renameDialogTitle": {
     "message": "Rename"
@@ -99,6 +110,22 @@
   },
   "setOverwritten": {
     "message": "Overwrote “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "overwriteConfirm": {
+    "message": "Overwrite “$NAME$” with the current window?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "useOverwriteForExistingName": {
+    "message": "“$NAME$” already exists. Select it above and use Overwrite.",
     "placeholders": {
       "name": {
         "content": "$1"

@@ -4,7 +4,8 @@ import {
   makeRestorePlan,
   removeTabsAtIndexes,
   sameName,
-  uniqueCopyName
+  uniqueCopyName,
+  uniqueNumberedName
 } from "./core.mjs";
 
 const STORAGE_KEY = "tabSets";
@@ -39,11 +40,11 @@ const elements = {
   summary: document.querySelector("#set-summary"),
   open: document.querySelector("#open-button"),
   manageTabs: document.querySelector("#manage-tabs-button"),
+  overwrite: document.querySelector("#overwrite-button"),
   rename: document.querySelector("#rename-button"),
   duplicate: document.querySelector("#duplicate-button"),
   delete: document.querySelector("#delete-button"),
   saveName: document.querySelector("#save-name"),
-  nameList: document.querySelector("#set-name-list"),
   save: document.querySelector("#save-button"),
   status: document.querySelector("#status"),
   dialog: document.querySelector("#name-dialog"),
@@ -68,6 +69,19 @@ function selectedSet() {
   return tabSets.find((tabSet) => tabSet.id === selectedId) ?? null;
 }
 
+function nextDefaultSaveName() {
+  return uniqueNumberedName(
+    tabSets,
+    (number) => t("defaultSetName", number)
+  );
+}
+
+function fillDefaultSaveName() {
+  if (!cleanName(elements.saveName.value)) {
+    elements.saveName.value = nextDefaultSaveName();
+  }
+}
+
 function setStatus(message, type = "") {
   elements.status.textContent = message;
   elements.status.className = `status ${type}`.trim();
@@ -77,6 +91,7 @@ function setBusy(busy) {
   for (const button of [
     elements.open,
     elements.manageTabs,
+    elements.overwrite,
     elements.rename,
     elements.duplicate,
     elements.delete,
@@ -94,6 +109,7 @@ async function loadSets() {
     ? selectedId
     : tabSets[0]?.id ?? null;
   render();
+  fillDefaultSaveName();
 }
 
 async function persistSets() {
@@ -103,7 +119,6 @@ async function persistSets() {
 
 function render() {
   elements.select.replaceChildren();
-  elements.nameList.replaceChildren();
   elements.count.textContent = String(tabSets.length);
 
   if (tabSets.length === 0) {
@@ -114,10 +129,6 @@ function render() {
       const option = new Option(tabSet.name, tabSet.id);
       option.selected = tabSet.id === selectedId;
       elements.select.add(option);
-
-      const suggestion = document.createElement("option");
-      suggestion.value = tabSet.name;
-      elements.nameList.append(suggestion);
     }
   }
 
@@ -125,6 +136,7 @@ function render() {
   elements.select.disabled = !current;
   elements.open.disabled = !current;
   elements.manageTabs.disabled = !current;
+  elements.overwrite.disabled = !current;
   elements.rename.disabled = !current;
   elements.duplicate.disabled = !current;
   elements.delete.disabled = !current;
@@ -160,53 +172,73 @@ async function saveCurrentWindow() {
     return;
   }
 
+  const existing = findSetByName(tabSets, name);
+  if (existing) {
+    selectedId = existing.id;
+    render();
+    setStatus(t("useOverwriteForExistingName", name), "error");
+    return;
+  }
+
   setBusy(true);
   setStatus(t("readingCurrentWindow"));
 
   try {
-    const tabs = await chrome.tabs.query({ currentWindow: true });
-    const savableTabs = tabs
-      .filter((tab) => typeof tab.url === "string" && tab.url.length > 0)
-      .sort((a, b) => a.index - b.index)
-      .map((tab) => ({
-        url: tab.url,
-        title: tab.title ?? tab.url,
-        pinned: Boolean(tab.pinned),
-        active: Boolean(tab.active)
-      }));
-
-    if (savableTabs.length === 0) {
-      throw new Error(t("noSavableTabs"));
-    }
+    const savableTabs = await readCurrentWindowTabs();
 
     const now = new Date().toISOString();
-    const existing = findSetByName(tabSets, name);
-
-    if (existing) {
-      existing.name = name;
-      existing.tabs = savableTabs;
-      existing.updatedAt = now;
-      selectedId = existing.id;
-    } else {
-      const created = {
-        id: crypto.randomUUID(),
-        name,
-        tabs: savableTabs,
-        createdAt: now,
-        updatedAt: now
-      };
-      tabSets.push(created);
-      selectedId = created.id;
-    }
+    const created = {
+      id: crypto.randomUUID(),
+      name,
+      tabs: savableTabs,
+      createdAt: now,
+      updatedAt: now
+    };
+    tabSets.push(created);
+    selectedId = created.id;
 
     await persistSets();
-    elements.saveName.value = "";
-    setStatus(
-      existing
-        ? t("setOverwritten", name)
-        : t("setSaved", name),
-      "success"
-    );
+    elements.saveName.value = nextDefaultSaveName();
+    setStatus(t("setSaved", name), "success");
+  } catch (error) {
+    setStatus(error.message || t("saveFailed"), "error");
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function readCurrentWindowTabs() {
+  const tabs = await chrome.tabs.query({ currentWindow: true });
+  const savableTabs = tabs
+    .filter((tab) => typeof tab.url === "string" && tab.url.length > 0)
+    .sort((a, b) => a.index - b.index)
+    .map((tab) => ({
+      url: tab.url,
+      title: tab.title ?? tab.url,
+      pinned: Boolean(tab.pinned),
+      active: Boolean(tab.active)
+    }));
+
+  if (savableTabs.length === 0) {
+    throw new Error(t("noSavableTabs"));
+  }
+  return savableTabs;
+}
+
+async function overwriteSelectedSet() {
+  const tabSet = selectedSet();
+  if (!tabSet || !window.confirm(t("overwriteConfirm", tabSet.name))) {
+    return;
+  }
+
+  setBusy(true);
+  setStatus(t("readingCurrentWindow"));
+
+  try {
+    tabSet.tabs = await readCurrentWindowTabs();
+    tabSet.updatedAt = new Date().toISOString();
+    await persistSets();
+    setStatus(t("setOverwritten", tabSet.name), "success");
   } catch (error) {
     setStatus(error.message || t("saveFailed"), "error");
   } finally {
@@ -504,10 +536,15 @@ elements.select.addEventListener("change", () => {
 });
 elements.open.addEventListener("click", restoreSelectedSet);
 elements.manageTabs.addEventListener("click", openTabManager);
+elements.overwrite.addEventListener("click", overwriteSelectedSet);
 elements.rename.addEventListener("click", renameSelected);
 elements.duplicate.addEventListener("click", duplicateSelected);
 elements.delete.addEventListener("click", deleteSelected);
 elements.save.addEventListener("click", saveCurrentWindow);
+elements.saveName.addEventListener("focus", () => {
+  requestAnimationFrame(() => elements.saveName.select());
+});
+elements.saveName.addEventListener("blur", fillDefaultSaveName);
 elements.saveName.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
     saveCurrentWindow();
