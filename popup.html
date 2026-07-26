@@ -26,9 +26,10 @@
         </button>
 
         <div class="action-grid" aria-label="タブセットの操作">
+          <button id="manage-tabs-button" type="button">タブ整理</button>
           <button id="rename-button" type="button">名前変更</button>
           <button id="duplicate-button" type="button">複製</button>
-          <button id="delete-button" class="danger-text" type="button">削除</button>
+          <button id="delete-button" class="danger-text" type="button">セット削除</button>
         </div>
       </section>
 
@@ -62,6 +63,31 @@
           <button value="cancel" type="submit">キャンセル</button>
           <button id="dialog-confirm" class="primary compact" value="default" type="button">
             決定
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="tab-dialog" class="tab-dialog">
+      <form method="dialog">
+        <h2 id="tab-dialog-title">保存済みタブを整理</h2>
+        <p class="dialog-description">セットから削除するタブを選択してください。</p>
+        <div class="tab-tools">
+          <button id="select-all-tabs" type="button">すべて選択</button>
+          <button id="clear-tab-selection" type="button">選択解除</button>
+        </div>
+        <div id="saved-tab-list" class="saved-tab-list"></div>
+        <p id="tab-dialog-error" class="dialog-error"></p>
+        <div class="dialog-actions">
+          <button value="cancel" type="submit">キャンセル</button>
+          <button
+            id="remove-tabs-button"
+            class="danger-button"
+            value="default"
+            type="button"
+            disabled
+          >
+            選択したタブを削除
           </button>
         </div>
       </form>

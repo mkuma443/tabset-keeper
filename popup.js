@@ -2,6 +2,7 @@ import {
   cleanName,
   findSetByName,
   makeRestorePlan,
+  removeTabsAtIndexes,
   sameName,
   uniqueCopyName
 } from "./core.mjs";
@@ -13,6 +14,7 @@ const elements = {
   select: document.querySelector("#set-select"),
   summary: document.querySelector("#set-summary"),
   open: document.querySelector("#open-button"),
+  manageTabs: document.querySelector("#manage-tabs-button"),
   rename: document.querySelector("#rename-button"),
   duplicate: document.querySelector("#duplicate-button"),
   delete: document.querySelector("#delete-button"),
@@ -24,7 +26,14 @@ const elements = {
   dialogTitle: document.querySelector("#dialog-title"),
   dialogName: document.querySelector("#dialog-name"),
   dialogError: document.querySelector("#dialog-error"),
-  dialogConfirm: document.querySelector("#dialog-confirm")
+  dialogConfirm: document.querySelector("#dialog-confirm"),
+  tabDialog: document.querySelector("#tab-dialog"),
+  tabDialogTitle: document.querySelector("#tab-dialog-title"),
+  tabList: document.querySelector("#saved-tab-list"),
+  tabDialogError: document.querySelector("#tab-dialog-error"),
+  selectAllTabs: document.querySelector("#select-all-tabs"),
+  clearTabSelection: document.querySelector("#clear-tab-selection"),
+  removeTabs: document.querySelector("#remove-tabs-button")
 };
 
 let tabSets = [];
@@ -43,6 +52,7 @@ function setStatus(message, type = "") {
 function setBusy(busy) {
   for (const button of [
     elements.open,
+    elements.manageTabs,
     elements.rename,
     elements.duplicate,
     elements.delete,
@@ -90,6 +100,7 @@ function render() {
   const current = selectedSet();
   elements.select.disabled = !current;
   elements.open.disabled = !current;
+  elements.manageTabs.disabled = !current;
   elements.rename.disabled = !current;
   elements.duplicate.disabled = !current;
   elements.delete.disabled = !current;
@@ -362,11 +373,113 @@ async function deleteSelected() {
   setStatus(`「${tabSet.name}」を削除しました。`, "success");
 }
 
+function selectedTabIndexes() {
+  return [...elements.tabList.querySelectorAll("input[type='checkbox']:checked")]
+    .map((checkbox) => Number(checkbox.dataset.index))
+    .filter(Number.isInteger);
+}
+
+function updateRemoveTabsButton() {
+  const count = selectedTabIndexes().length;
+  elements.removeTabs.disabled = count === 0;
+  elements.removeTabs.textContent =
+    count === 0 ? "選択したタブを削除" : `${count}件のタブを削除`;
+  elements.tabDialogError.textContent = "";
+}
+
+function tabDisplayUrl(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.hostname || parsed.protocol;
+  } catch {
+    return url;
+  }
+}
+
+function openTabManager() {
+  const tabSet = selectedSet();
+  if (!tabSet) {
+    return;
+  }
+
+  elements.tabDialogTitle.textContent = `「${tabSet.name}」のタブを整理`;
+  elements.tabDialogError.textContent = "";
+  elements.tabList.replaceChildren();
+
+  tabSet.tabs.forEach((savedTab, index) => {
+    const row = document.createElement("label");
+    row.className = "saved-tab-row";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.dataset.index = String(index);
+    checkbox.addEventListener("change", updateRemoveTabsButton);
+
+    const text = document.createElement("span");
+    text.className = "saved-tab-text";
+
+    const title = document.createElement("span");
+    title.className = "saved-tab-title";
+    title.textContent =
+      `${savedTab.pinned ? "📌 " : ""}${savedTab.title || savedTab.url}`;
+    title.title = savedTab.title || savedTab.url;
+
+    const url = document.createElement("span");
+    url.className = "saved-tab-url";
+    url.textContent = tabDisplayUrl(savedTab.url);
+    url.title = savedTab.url;
+
+    text.append(title, url);
+    row.append(checkbox, text);
+    elements.tabList.append(row);
+  });
+
+  updateRemoveTabsButton();
+  elements.tabDialog.showModal();
+}
+
+function setAllTabSelections(checked) {
+  for (const checkbox of elements.tabList.querySelectorAll(
+    "input[type='checkbox']"
+  )) {
+    checkbox.checked = checked;
+  }
+  updateRemoveTabsButton();
+}
+
+async function removeSelectedTabs() {
+  const tabSet = selectedSet();
+  if (!tabSet) {
+    return;
+  }
+
+  const indexes = selectedTabIndexes();
+  if (indexes.length === 0) {
+    return;
+  }
+  if (indexes.length >= tabSet.tabs.length) {
+    elements.tabDialogError.textContent =
+      "全タブは削除できません。セット自体を削除してください。";
+    return;
+  }
+
+  const removedCount = indexes.length;
+  tabSet.tabs = removeTabsAtIndexes(tabSet.tabs, indexes);
+  tabSet.updatedAt = new Date().toISOString();
+  await persistSets();
+  elements.tabDialog.close();
+  setStatus(
+    `「${tabSet.name}」から${removedCount}件のタブを削除しました。`,
+    "success"
+  );
+}
+
 elements.select.addEventListener("change", () => {
   selectedId = elements.select.value;
   render();
 });
 elements.open.addEventListener("click", restoreSelectedSet);
+elements.manageTabs.addEventListener("click", openTabManager);
 elements.rename.addEventListener("click", renameSelected);
 elements.duplicate.addEventListener("click", duplicateSelected);
 elements.delete.addEventListener("click", deleteSelected);
@@ -386,6 +499,13 @@ elements.dialogName.addEventListener("keydown", (event) => {
 elements.dialog.addEventListener("close", () => {
   dialogAction = null;
 });
+elements.selectAllTabs.addEventListener("click", () => {
+  setAllTabSelections(true);
+});
+elements.clearTabSelection.addEventListener("click", () => {
+  setAllTabSelections(false);
+});
+elements.removeTabs.addEventListener("click", removeSelectedTabs);
 
 loadSets().catch((error) => {
   setStatus(error.message || "保存データを読み込めませんでした。", "error");

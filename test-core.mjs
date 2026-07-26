@@ -3,6 +3,7 @@ import {
   cleanName,
   findSetByName,
   makeRestorePlan,
+  removeTabsAtIndexes,
   uniqueCopyName
 } from "./core.mjs";
 
@@ -30,5 +31,19 @@ assert.equal(plan.matches[0].currentTab.id, 10);
 assert.equal(plan.matches[1].currentTab, null);
 assert.equal(plan.matches[2].currentTab, null);
 assert.deepEqual(plan.extraTabs.map((tab) => tab.id), [11]);
+
+const tabsAfterRemoval = removeTabsAtIndexes(
+  [
+    { url: "https://example.com/0" },
+    { url: "https://example.com/1" },
+    { url: "https://example.com/2" },
+    { url: "https://example.com/3" }
+  ],
+  [1, 3, 3, -1, 99]
+);
+assert.deepEqual(
+  tabsAfterRemoval.map((tab) => tab.url),
+  ["https://example.com/0", "https://example.com/2"]
+);
 
 console.log("core tests passed");

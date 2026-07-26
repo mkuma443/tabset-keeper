@@ -55,3 +55,10 @@ export function makeRestorePlan(savedTabs, currentTabs) {
     extraTabs: currentTabs.filter((tab) => !usedIds.has(tab.id))
   };
 }
+
+export function removeTabsAtIndexes(tabs, indexes) {
+  const removedIndexes = new Set(
+    [...indexes].filter((index) => Number.isInteger(index) && index >= 0)
+  );
+  return tabs.filter((_, index) => !removedIndexes.has(index));
+}
