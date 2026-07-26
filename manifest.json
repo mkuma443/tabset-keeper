@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tab Set Keeper",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "現在のウィンドウを、並び順とピン留め状態を含む名前付きタブセットとして保存・復元します。",
   "permissions": [
     "storage",
