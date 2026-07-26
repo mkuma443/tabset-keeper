@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tab Set Keeper store screenshot</title>
+    <link rel="stylesheet" href="../../popup.css">
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1280px;
+        height: 800px;
+        overflow: hidden;
+      }
+
+      body {
+        margin: 0;
+        color: #172033;
+        background:
+          radial-gradient(circle at 18% 12%, rgb(112 158 255 / 24%), transparent 33%),
+          linear-gradient(135deg, #edf3ff 0%, #dfeaff 52%, #cadbff 100%);
+        font-family:
+          Inter, "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+      }
+
+      .store-canvas {
+        position: relative;
+        display: grid;
+        grid-template-columns: 44% 56%;
+        width: 100%;
+        height: 100%;
+      }
+
+      .message {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 72px 40px 72px 84px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 34px;
+        color: #214ab9;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+
+      .brand img {
+        width: 72px;
+        height: 72px;
+        border-radius: 16px;
+        box-shadow: 0 14px 30px rgb(34 70 150 / 24%);
+      }
+
+      .message h1 {
+        max-width: 500px;
+        margin: 0;
+        color: #101b35;
+        font-size: 58px;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+      }
+
+      html[lang="ja"] .message h1 {
+        max-width: 480px;
+        font-size: 44px;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+        white-space: pre-line;
+        word-break: keep-all;
+      }
+
+      .message > p {
+        max-width: 470px;
+        margin: 24px 0 30px;
+        color: #45536e;
+        font-size: 21px;
+        line-height: 1.55;
+      }
+
+      .feature-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        max-width: 470px;
+      }
+
+      .feature-list span {
+        padding: 9px 14px;
+        border: 1px solid rgb(49 87 213 / 18%);
+        border-radius: 999px;
+        color: #284aa7;
+        background: rgb(255 255 255 / 72%);
+        font-size: 14px;
+        font-weight: 750;
+      }
+
+      .browser-area {
+        position: relative;
+        display: grid;
+        place-items: center;
+        padding-right: 58px;
+      }
+
+      .browser-window {
+        position: relative;
+        width: 650px;
+        height: 650px;
+        overflow: hidden;
+        border: 1px solid rgb(54 75 121 / 18%);
+        border-radius: 22px;
+        background: #fff;
+        box-shadow:
+          0 36px 80px rgb(29 59 125 / 24%),
+          0 8px 24px rgb(38 69 134 / 12%);
+      }
+
+      .browser-tabs {
+        display: flex;
+        align-items: end;
+        gap: 5px;
+        height: 56px;
+        padding: 10px 14px 0;
+        background: #dbe3f2;
+      }
+
+      .browser-tab {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 150px;
+        height: 38px;
+        padding: 0 13px;
+        border-radius: 11px 11px 0 0;
+        color: #566277;
+        background: #cbd5e6;
+        font-size: 12px;
+      }
+
+      .browser-tab.active {
+        color: #26334a;
+        background: #fff;
+      }
+
+      .favicon {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        background: #3157d5;
+      }
+
+      .browser-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 56px;
+        padding: 0 16px;
+        border-bottom: 1px solid #e5e9f0;
+        background: #fff;
+      }
+
+      .nav-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #b2bdcc;
+      }
+
+      .address {
+        flex: 1;
+        height: 34px;
+        border-radius: 18px;
+        background: #f0f3f7;
+      }
+
+      .toolbar-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        box-shadow: 0 3px 8px rgb(37 67 137 / 20%);
+      }
+
+      .page-content {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        height: calc(100% - 112px);
+        background: #f5f7fa;
+      }
+
+      .page-sidebar {
+        padding: 26px 18px;
+        background: #18233a;
+      }
+
+      .sidebar-line,
+      .content-line {
+        height: 10px;
+        margin-bottom: 13px;
+        border-radius: 5px;
+        background: rgb(255 255 255 / 16%);
+      }
+
+      .sidebar-line.short {
+        width: 68%;
+      }
+
+      .page-main {
+        padding: 34px;
+      }
+
+      .content-title {
+        width: 48%;
+        height: 23px;
+        margin-bottom: 28px;
+        border-radius: 7px;
+        background: #ccd5e2;
+      }
+
+      .content-card {
+        height: 120px;
+        margin-bottom: 18px;
+        border: 1px solid #e4e8ef;
+        border-radius: 14px;
+        background: #fff;
+      }
+
+      .popup-shell {
+        position: absolute;
+        top: 84px;
+        right: 22px;
+        width: 380px;
+        overflow: hidden;
+        border: 1px solid #d5dce8;
+        border-radius: 14px;
+        color: var(--text);
+        background: var(--bg);
+        box-shadow: 0 24px 60px rgb(20 35 68 / 30%);
+      }
+
+      .popup-shell main {
+        display: grid;
+        gap: 12px;
+        padding: 16px;
+      }
+
+      .popup-shell select {
+        appearance: auto;
+      }
+
+      .popup-shell .status.success {
+        min-height: 0;
+        margin-bottom: -2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="store-canvas">
+      <section class="message">
+        <div class="brand">
+          <img src="../../icons/icon-128.png" alt="">
+          <span>Tab Set Keeper</span>
+        </div>
+        <h1 id="hero-title">Bring back your tab setup.</h1>
+        <p id="hero-copy">
+          Save a window once. Restore its tab order and pinned tabs whenever you need them.
+        </p>
+        <div class="feature-list">
+          <span id="feature-order">Tab order</span>
+          <span id="feature-pinned">Pinned tabs</span>
+          <span id="feature-local">Local storage</span>
+        </div>
+      </section>
+
+      <section class="browser-area" aria-label="Browser with Tab Set Keeper open">
+        <div class="browser-window">
+          <div class="browser-tabs">
+            <div class="browser-tab"><span class="favicon"></span>Mail</div>
+            <div class="browser-tab"><span class="favicon"></span>Feed reader</div>
+            <div class="browser-tab active"><span class="favicon"></span>Project board</div>
+          </div>
+          <div class="browser-toolbar">
+            <span class="nav-dot"></span>
+            <span class="nav-dot"></span>
+            <span class="nav-dot"></span>
+            <div class="address"></div>
+            <img class="toolbar-icon" src="../../icons/icon-32.png" alt="">
+          </div>
+          <div class="page-content" aria-hidden="true">
+            <div class="page-sidebar">
+              <div class="sidebar-line"></div>
+              <div class="sidebar-line short"></div>
+              <div class="sidebar-line"></div>
+              <div class="sidebar-line short"></div>
+            </div>
+            <div class="page-main">
+              <div class="content-title"></div>
+              <div class="content-card"></div>
+              <div class="content-card"></div>
+              <div class="content-card"></div>
+            </div>
+          </div>
+
+          <div class="popup-shell">
+            <main>
+              <header class="app-header">
+                <div>
+                  <p class="eyebrow">TAB SET KEEPER</p>
+                  <h1 id="popup-heading">Tab sets</h1>
+                </div>
+                <span class="count-badge">3</span>
+              </header>
+
+              <section class="panel">
+                <label id="saved-label" for="set-preview">Saved sets</label>
+                <select id="set-preview">
+                  <option id="set-name">Daily work</option>
+                </select>
+                <p id="set-summary" class="summary">8 tabs · 3 pinned · Updated 10:24</p>
+
+                <button id="open-button" class="primary" type="button">
+                  Open in current window
+                </button>
+
+                <div class="action-grid">
+                  <button id="manage-button" type="button">Manage tabs</button>
+                  <button id="rename-button-preview" type="button">Rename</button>
+                  <button id="duplicate-button-preview" type="button">Duplicate</button>
+                  <button id="delete-button-preview" class="danger-text" type="button">Delete set</button>
+                </div>
+              </section>
+
+              <section class="panel">
+                <label id="save-label" for="save-preview">Save current window</label>
+                <div class="save-row">
+                  <input id="save-preview" value="Research">
+                  <button id="save-button-preview" class="secondary" type="button">Save</button>
+                </div>
+                <p id="save-hint" class="hint">
+                  Using an existing name overwrites that set. Tab order and pinned state are saved.
+                </p>
+              </section>
+
+              <p id="status-preview" class="status success">Saved “Daily work”.</p>
+            </main>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const params = new URLSearchParams(location.search);
+      if (params.get("lang") === "ja") {
+        document.documentElement.lang = "ja";
+        const text = {
+          "hero-title": "いつものタブ構成を、\nすぐ復元。",
+          "hero-copy": "ウィンドウを一度保存すれば、タブの並び順とピン留め状態までいつでも戻せます。",
+          "feature-order": "並び順",
+          "feature-pinned": "ピン留め",
+          "feature-local": "ローカル保存",
+          "popup-heading": "タブセット",
+          "saved-label": "保存済みセット",
+          "set-name": "いつもの仕事",
+          "set-summary": "8タブ・ピン留め3件・10:24更新",
+          "open-button": "現在のウィンドウで開く",
+          "manage-button": "タブ整理",
+          "rename-button-preview": "名前変更",
+          "duplicate-button-preview": "複製",
+          "delete-button-preview": "セット削除",
+          "save-label": "現在のウィンドウを保存",
+          "save-button-preview": "保存",
+          "save-hint": "既存名を指定すると上書きします。並び順とピン状態を保存します。",
+          "status-preview": "「いつもの仕事」を保存しました。"
+        };
+        for (const [id, value] of Object.entries(text)) {
+          document.getElementById(id).textContent = value;
+        }
+        document.getElementById("save-preview").value = "調べもの";
+      }
+    </script>
+  </body>
+</html>
