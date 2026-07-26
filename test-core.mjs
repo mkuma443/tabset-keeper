@@ -4,6 +4,7 @@ import {
   findSetByName,
   makeRestorePlan,
   removeTabsAtIndexes,
+  resolveSelectedSetId,
   uniqueCopyName,
   uniqueNumberedName
 } from "./core.mjs";
@@ -34,6 +35,9 @@ assert.equal(
   ),
   "Tab Set 3"
 );
+assert.equal(resolveSelectedSetId(sets, "2"), "2");
+assert.equal(resolveSelectedSetId(sets, "missing"), "1");
+assert.equal(resolveSelectedSetId([], "missing"), null);
 
 const saved = [
   { url: "https://example.com/a", pinned: true },

@@ -3,12 +3,14 @@ import {
   findSetByName,
   makeRestorePlan,
   removeTabsAtIndexes,
+  resolveSelectedSetId,
   sameName,
   uniqueCopyName,
   uniqueNumberedName
 } from "./core.mjs";
 
 const STORAGE_KEY = "tabSets";
+const SELECTED_SET_KEY = "selectedSetId";
 const UI_LANGUAGE = chrome.i18n.getUILanguage() || "en";
 
 function t(key, substitutions) {
@@ -102,19 +104,30 @@ function setBusy(busy) {
 }
 
 async function loadSets() {
-  const result = await chrome.storage.local.get(STORAGE_KEY);
+  const result = await chrome.storage.local.get([
+    STORAGE_KEY,
+    SELECTED_SET_KEY
+  ]);
   tabSets = Array.isArray(result[STORAGE_KEY]) ? result[STORAGE_KEY] : [];
   tabSets.sort((a, b) => a.name.localeCompare(b.name, UI_LANGUAGE));
-  selectedId = tabSets.some((tabSet) => tabSet.id === selectedId)
-    ? selectedId
-    : tabSets[0]?.id ?? null;
+  selectedId = resolveSelectedSetId(tabSets, result[SELECTED_SET_KEY]);
+  if (selectedId !== result[SELECTED_SET_KEY]) {
+    await persistSelectedSet();
+  }
   render();
   fillDefaultSaveName();
 }
 
 async function persistSets() {
-  await chrome.storage.local.set({ [STORAGE_KEY]: tabSets });
+  await chrome.storage.local.set({
+    [STORAGE_KEY]: tabSets,
+    [SELECTED_SET_KEY]: selectedId
+  });
   await loadSets();
+}
+
+async function persistSelectedSet() {
+  await chrome.storage.local.set({ [SELECTED_SET_KEY]: selectedId });
 }
 
 function render() {
@@ -176,6 +189,12 @@ async function saveCurrentWindow() {
   if (existing) {
     selectedId = existing.id;
     render();
+    try {
+      await persistSelectedSet();
+    } catch (error) {
+      setStatus(error.message || t("saveFailed"), "error");
+      return;
+    }
     setStatus(t("useOverwriteForExistingName", name), "error");
     return;
   }
@@ -530,9 +549,14 @@ async function removeSelectedTabs() {
   );
 }
 
-elements.select.addEventListener("change", () => {
+elements.select.addEventListener("change", async () => {
   selectedId = elements.select.value;
   render();
+  try {
+    await persistSelectedSet();
+  } catch (error) {
+    setStatus(error.message || t("saveFailed"), "error");
+  }
 });
 elements.open.addEventListener("click", restoreSelectedSet);
 elements.manageTabs.addEventListener("click", openTabManager);

@@ -33,6 +33,12 @@ export function uniqueNumberedName(tabSets, nameForNumber) {
   return nameForNumber(number);
 }
 
+export function resolveSelectedSetId(tabSets, preferredId) {
+  return tabSets.some((tabSet) => tabSet.id === preferredId)
+    ? preferredId
+    : tabSets[0]?.id ?? null;
+}
+
 export function makeRestorePlan(savedTabs, currentTabs) {
   const availableByUrl = new Map();
 
