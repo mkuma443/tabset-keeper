@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tab Set Keeper promo tile</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 440px;
+        height: 280px;
+        overflow: hidden;
+      }
+
+      body {
+        position: relative;
+        margin: 0;
+        color: #fff;
+        background:
+          radial-gradient(circle at 18% 14%, rgb(104 160 255 / 68%), transparent 38%),
+          linear-gradient(145deg, #164ec8 0%, #0c3ca7 54%, #09276c 100%);
+        font-family: Inter, system-ui, sans-serif;
+      }
+
+      .glow {
+        position: absolute;
+        right: -74px;
+        bottom: -120px;
+        width: 310px;
+        height: 310px;
+        border-radius: 50%;
+        background: rgb(94 151 255 / 24%);
+        filter: blur(3px);
+      }
+
+      .tabs {
+        position: absolute;
+        top: 42px;
+        right: 30px;
+        width: 180px;
+        height: 180px;
+        opacity: 0.3;
+        transform: rotate(-4deg);
+      }
+
+      .tab {
+        position: absolute;
+        width: 112px;
+        height: 94px;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 14px 30px rgb(3 20 66 / 18%);
+      }
+
+      .tab::before {
+        position: absolute;
+        top: -25px;
+        left: 24px;
+        width: 56px;
+        height: 35px;
+        border-radius: 12px 12px 0 0;
+        background: inherit;
+        content: "";
+      }
+
+      .tab:nth-child(1) {
+        top: 0;
+        right: 0;
+        background: #091c48;
+      }
+
+      .tab:nth-child(2) {
+        top: 43px;
+        right: 34px;
+        background: #75baff;
+      }
+
+      .tab:nth-child(3) {
+        top: 86px;
+        right: 68px;
+      }
+
+      .content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        padding: 42px 38px;
+      }
+
+      .icon {
+        width: 82px;
+        height: 82px;
+        margin-bottom: 24px;
+        border-radius: 18px;
+        box-shadow: 0 18px 36px rgb(2 17 58 / 30%);
+      }
+
+      h1 {
+        max-width: 280px;
+        margin: 0;
+        font-size: 30px;
+        line-height: 1.06;
+        letter-spacing: -0.035em;
+        text-shadow: 0 2px 8px rgb(3 20 66 / 24%);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div class="tabs" aria-hidden="true">
+      <span class="tab"></span>
+      <span class="tab"></span>
+      <span class="tab"></span>
+    </div>
+    <main class="content">
+      <img class="icon" src="../../icons/icon-128.png" alt="">
+      <h1>Tab Set Keeper</h1>
+    </main>
+  </body>
+</html>
