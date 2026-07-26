@@ -1,0 +1,229 @@
+{
+  "extensionName": {
+    "message": "Tab Set Keeper"
+  },
+  "extensionDescription": {
+    "message": "現在のウィンドウを、並び順とピン留め状態を含む名前付きタブセットとして保存・復元します。"
+  },
+  "actionTitle": {
+    "message": "タブセットを開く"
+  },
+  "tabSetsHeading": {
+    "message": "タブセット"
+  },
+  "savedSetsLabel": {
+    "message": "保存済みセット"
+  },
+  "openInCurrentWindow": {
+    "message": "現在のウィンドウで開く"
+  },
+  "tabSetActionsLabel": {
+    "message": "タブセットの操作"
+  },
+  "manageTabs": {
+    "message": "タブ整理"
+  },
+  "rename": {
+    "message": "名前変更"
+  },
+  "duplicate": {
+    "message": "複製"
+  },
+  "deleteSet": {
+    "message": "セット削除"
+  },
+  "saveCurrentWindow": {
+    "message": "現在のウィンドウを保存"
+  },
+  "saveNamePlaceholder": {
+    "message": "例：いつもの仕事"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "saveHint": {
+    "message": "既存名を指定すると上書きします。並び順とピン状態を保存します。"
+  },
+  "renameDialogTitle": {
+    "message": "名前を変更"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "confirm": {
+    "message": "決定"
+  },
+  "manageSavedTabsTitle": {
+    "message": "保存済みタブを整理"
+  },
+  "manageTabsDescription": {
+    "message": "セットから削除するタブを選択してください。"
+  },
+  "selectAll": {
+    "message": "すべて選択"
+  },
+  "clearSelection": {
+    "message": "選択解除"
+  },
+  "removeSelectedTabs": {
+    "message": "選択したタブを削除"
+  },
+  "noSavedSets": {
+    "message": "まだ保存されていません"
+  },
+  "startBySaving": {
+    "message": "現在のウィンドウを保存して始めます。"
+  },
+  "setSummary": {
+    "message": "$TAB_COUNT$タブ・ピン留め$PINNED_COUNT$件・$DATE$更新",
+    "placeholders": {
+      "tab_count": {
+        "content": "$1"
+      },
+      "pinned_count": {
+        "content": "$2"
+      },
+      "date": {
+        "content": "$3"
+      }
+    }
+  },
+  "tabSetNameRequired": {
+    "message": "タブセット名を入力してください。"
+  },
+  "readingCurrentWindow": {
+    "message": "現在のウィンドウを読み取っています…"
+  },
+  "noSavableTabs": {
+    "message": "保存できるタブがありません。"
+  },
+  "setOverwritten": {
+    "message": "「$NAME$」を上書きしました。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "setSaved": {
+    "message": "「$NAME$」を保存しました。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveFailed": {
+    "message": "保存に失敗しました。"
+  },
+  "restoringSet": {
+    "message": "「$NAME$」を復元しています…",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "restorePartial": {
+    "message": "$RESTORED_COUNT$タブを復元しました。$FAILED_COUNT$件はブラウザ内部ページなどのため開けませんでした。",
+    "placeholders": {
+      "restored_count": {
+        "content": "$1"
+      },
+      "failed_count": {
+        "content": "$2"
+      }
+    }
+  },
+  "restoreSuccess": {
+    "message": "「$NAME$」を復元しました。余分なタブは後ろに残しています。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoreFailed": {
+    "message": "復元に失敗しました。"
+  },
+  "nameRequired": {
+    "message": "名前を入力してください。"
+  },
+  "duplicateName": {
+    "message": "同じ名前のタブセットがあります。"
+  },
+  "renameTitle": {
+    "message": "タブセット名を変更"
+  },
+  "renamed": {
+    "message": "「$NAME$」に変更しました。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "duplicateTitle": {
+    "message": "タブセットを複製"
+  },
+  "copyLabel": {
+    "message": "のコピー"
+  },
+  "setCreated": {
+    "message": "「$NAME$」を作成しました。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteConfirm": {
+    "message": "「$NAME$」を削除しますか？",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "setDeleted": {
+    "message": "「$NAME$」を削除しました。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeTabsCount": {
+    "message": "$COUNT$件のタブを削除",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageSetTabsTitle": {
+    "message": "「$NAME$」のタブを整理",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "cannotRemoveAllTabs": {
+    "message": "全タブは削除できません。セット自体を削除してください。"
+  },
+  "tabsRemoved": {
+    "message": "「$NAME$」から$COUNT$件のタブを削除しました。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "loadFailed": {
+    "message": "保存データを読み込めませんでした。"
+  }
+}

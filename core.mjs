@@ -3,7 +3,7 @@ export function cleanName(value) {
 }
 
 export function sameName(left, right) {
-  return cleanName(left).localeCompare(cleanName(right), "ja", {
+  return cleanName(left).localeCompare(cleanName(right), undefined, {
     sensitivity: "accent"
   }) === 0;
 }
@@ -12,8 +12,8 @@ export function findSetByName(tabSets, name) {
   return tabSets.find((tabSet) => sameName(tabSet.name, name));
 }
 
-export function uniqueCopyName(tabSets, sourceName) {
-  const base = `${cleanName(sourceName)} のコピー`;
+export function uniqueCopyName(tabSets, sourceName, copyLabel = "copy") {
+  const base = `${cleanName(sourceName)} ${cleanName(copyLabel)}`;
   if (!findSetByName(tabSets, base)) {
     return base;
   }

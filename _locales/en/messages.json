@@ -1,0 +1,229 @@
+{
+  "extensionName": {
+    "message": "Tab Set Keeper"
+  },
+  "extensionDescription": {
+    "message": "Save and restore named tab sets, including tab order and pinned state, in the current window."
+  },
+  "actionTitle": {
+    "message": "Open Tab Set Keeper"
+  },
+  "tabSetsHeading": {
+    "message": "Tab sets"
+  },
+  "savedSetsLabel": {
+    "message": "Saved sets"
+  },
+  "openInCurrentWindow": {
+    "message": "Open in current window"
+  },
+  "tabSetActionsLabel": {
+    "message": "Tab set actions"
+  },
+  "manageTabs": {
+    "message": "Manage tabs"
+  },
+  "rename": {
+    "message": "Rename"
+  },
+  "duplicate": {
+    "message": "Duplicate"
+  },
+  "deleteSet": {
+    "message": "Delete set"
+  },
+  "saveCurrentWindow": {
+    "message": "Save current window"
+  },
+  "saveNamePlaceholder": {
+    "message": "e.g. Daily work"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "saveHint": {
+    "message": "Using an existing name overwrites that set. Tab order and pinned state are saved."
+  },
+  "renameDialogTitle": {
+    "message": "Rename"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "confirm": {
+    "message": "Confirm"
+  },
+  "manageSavedTabsTitle": {
+    "message": "Manage saved tabs"
+  },
+  "manageTabsDescription": {
+    "message": "Select tabs to remove from this set."
+  },
+  "selectAll": {
+    "message": "Select all"
+  },
+  "clearSelection": {
+    "message": "Clear selection"
+  },
+  "removeSelectedTabs": {
+    "message": "Remove selected tabs"
+  },
+  "noSavedSets": {
+    "message": "No saved sets yet"
+  },
+  "startBySaving": {
+    "message": "Save the current window to get started."
+  },
+  "setSummary": {
+    "message": "$TAB_COUNT$ tabs · $PINNED_COUNT$ pinned · Updated $DATE$",
+    "placeholders": {
+      "tab_count": {
+        "content": "$1"
+      },
+      "pinned_count": {
+        "content": "$2"
+      },
+      "date": {
+        "content": "$3"
+      }
+    }
+  },
+  "tabSetNameRequired": {
+    "message": "Enter a tab set name."
+  },
+  "readingCurrentWindow": {
+    "message": "Reading the current window…"
+  },
+  "noSavableTabs": {
+    "message": "There are no tabs that can be saved."
+  },
+  "setOverwritten": {
+    "message": "Overwrote “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "setSaved": {
+    "message": "Saved “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveFailed": {
+    "message": "Could not save the tab set."
+  },
+  "restoringSet": {
+    "message": "Restoring “$NAME$”…",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "restorePartial": {
+    "message": "Restored $RESTORED_COUNT$ tabs. $FAILED_COUNT$ could not be opened because they are internal browser pages or otherwise restricted.",
+    "placeholders": {
+      "restored_count": {
+        "content": "$1"
+      },
+      "failed_count": {
+        "content": "$2"
+      }
+    }
+  },
+  "restoreSuccess": {
+    "message": "Restored “$NAME$”. Extra tabs remain at the end.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoreFailed": {
+    "message": "Could not restore the tab set."
+  },
+  "nameRequired": {
+    "message": "Enter a name."
+  },
+  "duplicateName": {
+    "message": "A tab set with that name already exists."
+  },
+  "renameTitle": {
+    "message": "Rename tab set"
+  },
+  "renamed": {
+    "message": "Renamed the set to “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "duplicateTitle": {
+    "message": "Duplicate tab set"
+  },
+  "copyLabel": {
+    "message": "copy"
+  },
+  "setCreated": {
+    "message": "Created “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteConfirm": {
+    "message": "Delete “$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "setDeleted": {
+    "message": "Deleted “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeTabsCount": {
+    "message": "Remove selected ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageSetTabsTitle": {
+    "message": "Manage tabs in “$NAME$”",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "cannotRemoveAllTabs": {
+    "message": "You cannot remove every tab here. Delete the tab set instead."
+  },
+  "tabsRemoved": {
+    "message": "Removed $COUNT$ tabs from “$NAME$”.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "loadFailed": {
+    "message": "Could not load saved data."
+  }
+}
