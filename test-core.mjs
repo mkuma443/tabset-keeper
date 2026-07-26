@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import {
+  cleanName,
+  findSetByName,
+  makeRestorePlan,
+  uniqueCopyName
+} from "./core.mjs";
+
+assert.equal(cleanName("  いつもの   仕事  "), "いつもの 仕事");
+
+const sets = [
+  { id: "1", name: "いつもの仕事" },
+  { id: "2", name: "いつもの仕事 のコピー" }
+];
+assert.equal(findSetByName(sets, "いつもの仕事")?.id, "1");
+assert.equal(uniqueCopyName(sets, "いつもの仕事"), "いつもの仕事 のコピー 2");
+
+const saved = [
+  { url: "https://example.com/a", pinned: true },
+  { url: "https://example.com/a", pinned: false },
+  { url: "https://example.com/b", pinned: false }
+];
+const current = [
+  { id: 10, url: "https://example.com/a", index: 0 },
+  { id: 11, url: "https://example.com/extra", index: 1 }
+];
+const plan = makeRestorePlan(saved, current);
+
+assert.equal(plan.matches[0].currentTab.id, 10);
+assert.equal(plan.matches[1].currentTab, null);
+assert.equal(plan.matches[2].currentTab, null);
+assert.deepEqual(plan.extraTabs.map((tab) => tab.id), [11]);
+
+console.log("core tests passed");
